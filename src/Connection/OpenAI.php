@@ -20,7 +20,6 @@
 
 namespace Fusio\Adapter\SdkFabric\Connection;
 
-use Fusio\Engine\Connection\OAuth2Interface;
 use Fusio\Engine\ConnectionAbstract;
 use Fusio\Engine\Form\BuilderInterface;
 use Fusio\Engine\Form\ElementFactoryInterface;
@@ -43,16 +42,16 @@ class OpenAI extends ConnectionAbstract
 
     public function getConnection(ParametersInterface $config): Client
     {
-        return Client::build($this->getAccessToken($config));
+        return Client::build($this->getApiKey($config));
     }
 
     public function configure(BuilderInterface $builder, ElementFactoryInterface $elementFactory): void
     {
-        $builder->add($elementFactory->newInput(OAuth2Interface::CONFIG_ACCESS_TOKEN, 'Access-Token', 'text', 'The Access-Token obtained at the OpenAI admin panel'));
+        $builder->add($elementFactory->newInput('access_token', 'Access-Token', 'text', 'The Access-Token obtained at the OpenAI admin panel'));
     }
 
-    protected function getAccessToken(ParametersInterface $config): string
+    protected function getApiKey(ParametersInterface $config): string
     {
-        return $config->get(OAuth2Interface::CONFIG_ACCESS_TOKEN) ?? '';
+        return $config->get('access_token') ?? '';
     }
 }

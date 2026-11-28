@@ -33,6 +33,8 @@ use SdkFabric\Airtable\Client;
  */
 class Airtable extends OAuth2ConnectionAbstract
 {
+    use PkceTrait;
+
     public function getName(): string
     {
         return 'SDK-Airtable';

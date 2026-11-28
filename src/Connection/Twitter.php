@@ -33,6 +33,8 @@ use SdkFabric\Twitter\Client;
  */
 class Twitter extends OAuth2ConnectionAbstract
 {
+    use PkceTrait;
+
     public function getName(): string
     {
         return 'SDK-Twitter';
@@ -51,20 +53,5 @@ class Twitter extends OAuth2ConnectionAbstract
     public function getTokenUrl(ParametersInterface $config): string
     {
         return 'https://api.twitter.com/2/oauth2/token';
-    }
-
-    public function getRedirectUriParameters(string $redirectUri, string $state, ParametersInterface $config): array
-    {
-        $params = parent::getRedirectUriParameters($redirectUri, $state, $config);
-        $params['code_challenge'] = $this->generateChallenge();
-        $params['code_challenge_method'] = 'S256';
-        return $params;
-    }
-
-    private function generateChallenge(): string
-    {
-        $verifier = substr(sha1(random_bytes(128)), 0, 64);
-        $hash = hash('sha256', $verifier, true);
-        return rtrim(strtr(base64_encode($hash), '+/', '-_'), '=');
     }
 }
