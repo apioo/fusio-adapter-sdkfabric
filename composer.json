@@ -14,7 +14,7 @@
   "require": {
     "php": ">=8.1",
     "fusio/engine": "^6.0",
-    "psx/api": "^6.0|^7.0",
+    "psx/api": "^6.0|^7.0|^8.0",
     "sdkfabric/airtable": "^0.4",
     "sdkfabric/discord": "^0.2",
     "sdkfabric/notion": "^0.3",
